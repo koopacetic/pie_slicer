@@ -40,6 +40,7 @@
     subtitle: $("subtitle"), sourceSwitch: $("source-switch"), viewSwitch: $("view-switch"),
     tooltip: $("tooltip"), back: $("back-btn"), jump: $("jump"),
     depthCtl: $("depth-ctl"), depthReadout: $("depth-readout"), depthReset: $("depth-reset"),
+    controlsToggle: $("controls-toggle"), detailsToggle: $("details-toggle"),
   };
 
   // ---------------------------------------------------------------- helpers
@@ -301,8 +302,9 @@
 
     const box = el.chart.getBoundingClientRect();
     const wide = box.width > 760;
-    // Narrow layouts stack the legend below, so size from width only (avoids a resize feedback loop).
-    const size = Math.max(260, Math.min(wide ? box.width - 400 : box.width, wide ? box.height - 10 : 420, 560));
+    // Narrow layouts stack the legend below it, scrolling inside the chart area.
+    // On the mobile split the chart area has a fixed height, so fit the donut to it as well.
+    const size = Math.max(200, Math.min(wide ? box.width - 400 : box.width, wide ? box.height - 10 : Math.max(200, box.height - 8), 420, 560));
     const R = size / 2 - 4, r0 = R * 0.56;
 
     const svg = d3.select(wrap).append("svg")
@@ -480,7 +482,7 @@
 
     // ---- layout
     const box = el.chart.getBoundingClientRect();
-    const W = Math.max(320, box.width), H = Math.max(380, box.height - 4);
+    const W = Math.max(320, box.width), H = Math.max(box.width < 640 ? 240 : 380, box.height - 4);
     const ncols = colNames.length;
     const narrow = W < 640;
     const labelRoom = narrow ? 100 : Math.min(220, W * (ncols > 3 ? 0.16 : 0.22));
@@ -806,6 +808,7 @@
   }
 
   async function init() {
+    setupCollapse();
     renderViewSwitch();
     try {
       const res = await fetch("data/sources.json");
@@ -831,14 +834,39 @@
     el.depthCtl.querySelectorAll("button[data-depth]").forEach((b) => { b.onclick = () => changeDepth(b.dataset.depth); });
     el.depthReset.onclick = () => changeDepth("reset");
 
-    let t, lastW = 0;
+    let t, lastW = 0, lastH = 0;
     const rerender = () => { clearTimeout(t); t = setTimeout(() => state.root && renderChart(), 120); };
+    // The chart's box is sized by the layout, not by its content, so height changes are safe to follow.
     new ResizeObserver(([entry]) => {
-      const w = Math.round(entry.contentRect.width);
-      if (w !== lastW) { lastW = w; rerender(); }
+      const w = Math.round(entry.contentRect.width), h = Math.round(entry.contentRect.height);
+      if (w !== lastW || Math.abs(h - lastH) > 2) { lastW = w; lastH = h; rerender(); }
     }).observe(el.chart);
     window.addEventListener("resize", rerender);
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", rerender);
+  }
+
+  // Collapsible top-bar controls (mobile) and details pane; state is a per-viewer convenience.
+  function setupCollapse() {
+    const store = {
+      get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } },
+    };
+    const wire = (btn, cls, key, what) => {
+      const apply = (collapsed) => {
+        document.body.classList.toggle(cls, collapsed);
+        btn.setAttribute("aria-expanded", String(!collapsed));
+        btn.title = `${collapsed ? "Show" : "Hide"} ${what}`;
+        btn.setAttribute("aria-label", btn.title);
+      };
+      apply(store.get(key) === "1");
+      btn.onclick = () => {
+        const collapsed = !document.body.classList.contains(cls);
+        apply(collapsed);
+        store.set(key, collapsed ? "1" : "0");
+      };
+    };
+    wire(el.controlsToggle, "controls-collapsed", "pie-slicer:controls-collapsed", "controls");
+    wire(el.detailsToggle, "details-collapsed", "pie-slicer:details-collapsed", "details");
   }
 
   init();

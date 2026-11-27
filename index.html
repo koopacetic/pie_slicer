@@ -11,11 +11,16 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <h1>Pie Slicer</h1>
-      <p id="subtitle" class="muted">Drill into how a total splits into its parts</p>
+    <div class="topbar-head">
+      <div class="brand">
+        <h1>Pie Slicer</h1>
+        <p id="subtitle" class="muted">Drill into how a total splits into its parts</p>
+      </div>
+      <button id="controls-toggle" class="caret-btn" type="button" aria-expanded="true" aria-controls="controls" title="Hide controls">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+      </button>
     </div>
-    <div class="controls">
+    <div id="controls" class="controls">
       <div class="control">
         <span class="control-label">Source</span>
         <div id="source-switch" class="segmented" role="radiogroup" aria-label="Data source"></div>
@@ -66,7 +71,13 @@
       <div id="chart" class="chart"></div>
       <p id="hint" class="hint muted"></p>
     </section>
-    <aside id="details" class="details-pane" aria-live="polite"></aside>
+    <aside id="details-pane" class="details-pane" aria-label="Details">
+      <button id="details-toggle" class="pane-toggle" type="button" aria-expanded="true" aria-controls="details" title="Hide details">
+        <span class="pane-toggle-label">Details</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+      </button>
+      <div id="details" class="details-body" aria-live="polite"></div>
+    </aside>
   </main>
 
   <div id="tooltip" class="tooltip" role="tooltip" hidden></div>

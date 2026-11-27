@@ -15,6 +15,9 @@ python3 -m http.server 8000   # then open http://localhost:8000
   expand downstream fully, add a downstream level, add an upstream level, expand upstream fully.
   Deeper downstream levels expand only the largest branches (≤44 nodes per column).
 - **Jump dropdown**: every sub-item of the current node, largest first.
+- **Carets**: the details pane collapses to a thin rail (desktop) or a bottom bar (mobile),
+  and the chart grows to fill the space. On mobile (≤900px) a caret in the top bar hides
+  the Source/View selectors. Both states are remembered per browser.
 - **Back** button (or the browser's Back) undoes the last move. All state lives in the URL:
   `?src=us-2025&view=sankey&node=13.0&up=2&down=all`. `node` is a dot-separated path of
   child indexes from the root, where `o` means the folded "Other" group.

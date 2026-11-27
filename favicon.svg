@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Donut of three slices with the largest slice pulled out -->
+  <path d="M16 4a12 12 0 0 1 11.4 8.3l-6.7 2.2A5 5 0 0 0 16 11z" fill="#eb6834"/>
+  <path d="M27.4 12.3A12 12 0 0 1 9.2 25.9l4-5.8a5 5 0 0 0 7.5-5.6z" fill="#1baf7a"/>
+  <path d="M9.2 25.9A12 12 0 0 1 16 4v7a5 5 0 0 0-2.8 9.1z" fill="#2a78d6" transform="translate(-1.6 -1.2)"/>
+</svg>

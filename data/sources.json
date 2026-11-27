@@ -1,0 +1,6 @@
+[
+  { "id": "us-2025", "label": "US FY2025", "file": "data/us_budget_2025.json" },
+  { "id": "us-2026", "label": "US FY2026", "file": "data/us_budget_2026.json" },
+  { "id": "ca-2025-26", "label": "California 2025-26", "file": "data/ca_budget_2025-26.json" },
+  { "id": "ca-2026-27", "label": "California 2026-27", "file": "data/ca_budget_2026-27.json" }
+]

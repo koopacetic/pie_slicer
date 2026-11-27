@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pie Slicer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/dist/d3-sankey.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Pie Slicer</h1>
+      <p id="subtitle" class="muted">Drill into how a total splits into its parts</p>
+    </div>
+    <div class="controls">
+      <div class="control">
+        <span class="control-label">Source</span>
+        <div id="source-switch" class="segmented" role="radiogroup" aria-label="Data source"></div>
+      </div>
+      <div class="control">
+        <span class="control-label">View</span>
+        <div id="view-switch" class="segmented" role="radiogroup" aria-label="Visualization">
+          <button type="button" role="radio" data-view="pie">Pie</button>
+          <button type="button" role="radio" data-view="sankey">Sankey</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="chart-pane" aria-label="Chart">
+      <div class="toolbar">
+        <button id="back-btn" class="tool-btn" type="button" title="Undo last move (browser Back)" disabled>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+          Back
+        </button>
+        <nav id="breadcrumb" class="breadcrumb" aria-label="Drill path"></nav>
+      </div>
+      <div class="toolbar toolbar-2">
+        <label class="jump">
+          <span class="sr-only">Jump to a sub-item</span>
+          <select id="jump"></select>
+        </label>
+        <div id="depth-ctl" class="depth-ctl" hidden>
+          <div class="segmented icon-seg" role="group" aria-label="Sankey levels">
+            <button type="button" data-depth="down-all" title="Expand downstream fully" aria-label="Expand downstream fully">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13.5h10"/></svg>
+            </button>
+            <button type="button" data-depth="down" title="Add a downstream level" aria-label="Add a downstream level">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M4 9.5l4 4 4-4"/></svg>
+            </button>
+            <button type="button" data-depth="up" title="Add an upstream level" aria-label="Add an upstream level">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5v-11M4 6.5l4-4 4 4"/></svg>
+            </button>
+            <button type="button" data-depth="up-all" title="Expand upstream fully" aria-label="Expand upstream fully">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V6M4.5 9.5 8 6l3.5 3.5M3 2.5h10"/></svg>
+            </button>
+          </div>
+          <span id="depth-readout" class="depth-readout"></span>
+          <button id="depth-reset" class="link-btn" type="button">Reset</button>
+        </div>
+      </div>
+      <div id="chart" class="chart"></div>
+      <p id="hint" class="hint muted"></p>
+    </section>
+    <aside id="details" class="details-pane" aria-live="polite"></aside>
+  </main>
+
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
